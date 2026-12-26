@@ -1,0 +1,47 @@
+{
+  "name": "dawakhana-ansary-databases",
+  "version": "1.0.0",
+  "description": "DAWAKHANA – ANSARY DATABASES",
+  "main": "main.js",
+  "author": "ANSARY DATABASES",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.4.0"
+  },
+  "build": {
+    "appId": "com.ansary.dawakhana",
+    "productName": "DAWAKHANA - ANSARY DATABASES",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json",
+      "icon.ico"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DAWAKHANA"
+    }
+  }
+}
